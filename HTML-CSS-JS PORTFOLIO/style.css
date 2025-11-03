@@ -1,0 +1,477 @@
+/* General style */
+/* this css is repetitive it does not follow DRY don't repeat yourself */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,300&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", "sans-serif";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+p {
+  color: rgb(85, 85, 85);
+}
+
+/* Transition */
+a,
+.button {
+  transition: all 300ms ease;
+}
+
+/* Desktop Nav */
+nav,
+.nav-links {
+  display: flex;
+}
+nav {
+  justify-content: space-around;
+  align-items: center;
+  height: 16vh;
+  /* background-color: aqua; */
+}
+.nav-links {
+  gap: 2rem; /*gap b/w links*/
+  list-style: none; /*to remove the bullet points*/
+  font-size: 1.5rem; /*17px*/
+}
+
+a {
+  color: black;
+  text-decoration: none;
+  text-decoration-color: white;
+  transition: transform 300ms ease, text-shadow 300ms ease;
+}
+
+a:hover {
+  color: grey;
+  transform: scale(1.1);
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  text-decoration-color: rgb(181, 181, 181);
+}
+
+.logo {
+  font-size: 2.1rem;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  cursor: default;
+  filter: blur(2px);
+    opacity: 0.8;
+  transform: scale(1.05);
+  animation: pulse 1000ms infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1.05);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* Hamburger menu using gpt*/
+#hamburger-nav {
+  display: none;
+}
+
+.hamburger-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 24px;
+  width: 30px;
+  cursor: pointer;
+}
+
+.hamburger-icon span {
+  width: 100%;
+  height: 2px;
+  background-color: black;
+  transition: all 300ms ease-in-out;
+}
+
+/* Menu links container */
+.menu-links {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: white;
+  width: fit-content;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 300ms ease-in-out;
+}
+
+.menu-links a {
+  display: block;
+  padding: 10px;
+  text-align: center;
+  font-size: 1.5rem;
+  color: black;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.menu-links li {
+  list-style: none; /*removeing the bulets of li*/
+}
+
+/* When the menu is open */
+.menu-links.open {
+  max-height: 400px;
+}
+
+/* Rotate and hide spans when the icon is open */
+.hamburger-icon.open span:first-child {
+  transform: rotate(45deg) translate(10px, 5px);
+}
+
+.hamburger-icon.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-icon.open span:last-child {
+  transform: rotate(-45deg) translate(10px, -5px);
+}
+
+/* .hamburger-icon.open span:first-child {
+  transform: none;
+}
+.hamburger-icon.open span:nth-child(2) {
+  opacity: 1;
+}
+.hamburger-icon.open span:last-child {
+  transform: none;
+} */
+
+
+/* section */
+section {
+  padding-top: 4vh;
+  height: 96vh;
+  margin: 0 10rem;
+  box-sizing: border-box;
+  min-height: fit-content;
+}
+
+.section-container {
+  display: flex;
+}
+
+/* hero section */
+#hero-profile {
+  display: flex;
+  justify-content: center;
+  gap: 5rem;
+  height: 80vh;
+  margin: 0px 160px 90px;
+  padding: 22.32px 0px 0px;
+}
+.section__pic-container {
+  display: flex;
+  height: 400px;
+  width: 400px;
+  margin: auto 0;
+}
+.section__text {
+  align-self: center;
+  text-align: center;
+}
+.section__text__p {
+  font-weight: 600;
+}
+.section__text__p1 {
+  font-size: 1.2rem;
+  text-align: center;
+}
+.section__text__p2 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+.title {
+  font-size: 3rem;
+  text-align: center;
+}
+#socials-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  gap: 1rem;
+}
+/* icons  style*/
+.icon {
+  cursor: pointer;
+  height: 2rem;
+}
+/* BUTTONS */
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.button {
+  font-weight: 600;
+  transition: all 300ms ease;
+  padding: 1rem;
+  width: 8rem;
+  border-radius: 2rem;
+}
+.btn-color-1,
+.btn-color-2 {
+  border: rgb(53, 53, 53) 0.1rem solid;
+}
+.btn-color-1:hover,
+.btn-color-2:hover {
+  cursor: pointer;
+}
+.btn-color-1,
+.btn-color-2:hover {
+  background: rgb(53, 53, 53);
+  color: white;
+}
+.btn-color-1:hover {
+  background: rgb(0, 0, 0);
+}
+.btn-color-2 {
+  background: none;
+}
+.btn-color-2:hover {
+  border: rgb(255, 255, 255) 0.1rem solid;
+}
+.button-container {
+  gap: 1rem;
+}
+
+/* About */
+#about {
+  position: relative;
+}
+
+.about-containers {
+  gap: 2rem;
+  margin-bottom: 2rem;
+  margin-top: 1.5rem;
+}
+.about-details-container {
+  justify-content: center;
+  flex-direction: column;
+}
+.about-containers,
+.about-details-container {
+  display: flex; /* experience and studies flex */
+}
+.about-pic {
+  border-radius: 4rem;
+}
+
+.arrow {
+  position: absolute;
+  right: -3.8rem;
+  bottom: 2.5rem;
+}
+
+
+/* .details-container{
+  padding: 1.5rem;
+  flex: 1;
+  background: white;
+  border-radius: 2rem;
+border: rgb(53, 53, 53) 0.1rem solid;
+border-color: rgb(163, 163, 163);
+text-align: center;
+} */
+
+  /* using ideas from chat gpt */
+  .details-container {
+    padding: 1rem; /* Increased padding for better spacing */
+    flex: 1;
+    background: linear-gradient(
+      145deg,
+      #ffffff,
+      #f0f0f0
+    ); /* Subtle gradient for a modern look */
+    border-radius: 1.5rem; /* Slightly reduced border-radius for a smoother appearance */
+    border: 0.1rem solid rgb(163, 163, 163); /* Simplified border definition */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Added shadow for depth */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Added transition for hover effects */
+  }
+  
+  
+  .details-container:hover {
+    cursor: default;
+    transform: translateY(-5px); /* Slight lift on hover */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+  }
+  
+  /* Typography enhancement */
+  .details-container p {
+    cursor: default;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333; /* Darker text color for better readability */
+    margin-bottom: 1rem;
+  }
+  
+  .details-container h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #222; /* Slightly darker heading color */}
+
+    /* till here gpt */
+
+.section-container {
+  gap: 2rem;
+  height: 80%;
+  display: flex;
+}
+
+.section__pic-container {
+  height: 400px;
+  width: 400px;
+  margin: auto 0;
+}
+
+/* experience */
+#experience {
+  position: relative;
+}
+.experience-subtitle {
+  color: rgb(85, 85, 85);
+  font-weight: 600;
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.experience-details-container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.article-container {
+  /* align-content: center; */
+  display: flex;
+  text-align: initial;
+  flex-wrap: wrap;
+  /*content will wrap itself downt to fit width of container*/
+  flex-direction: row;
+  gap: 1.3rem;
+  justify-content: space-around;
+}
+article {
+  display: flex;
+  width: 10rem;
+  justify-content: space-around;
+  gap: 0.5rem;
+}
+
+article .icon {
+  cursor: default;
+}
+
+/* fixed code */
+
+
+/* projects section */
+
+#projects {
+  position: relative;
+}
+.color-container {
+  border-color: rgb(163, 163, 163);
+  background-color: rgb(250, 250, 250);
+}
+.project-img {
+  border-radius: 2rem;
+  width: 90%;
+  height: 90%;
+}
+
+.project-tile {
+  margin: 1rem;
+  color: black;
+}
+.project-btn {
+  color: black;
+  border-color: rgb(163, 163, 163);
+}
+
+
+/* Contact */
+
+#contact {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  height: 70vh;
+}
+
+
+
+.contact-info-upper-container {
+  display: flex;
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
+  border: 1px solid rgb(163, 163, 163); /* Consistent border thickness and color */
+  border-radius: 2rem; /* Rounded corners */
+  background-color: rgb(250, 250, 250); /* Background color */
+  margin: 2rem auto; /* Center container with vertical spacing */
+  padding: 1rem; /* Add padding for inner spacing */
+}
+
+.contact-info-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem;
+}
+.contact-info-container p{
+  font-size: larger;
+}
+
+.contact-icon{
+  cursor: default;
+}
+.email-icon{
+  height: 2.4rem;
+}
+.phone-icon{
+  height: 3.8rem;
+}
+
+/* Footer */
+footer{
+  height: 26vh;
+  margin: 0 1rem;
+}
+
+
+footer p {
+  color: rgb(80, 80, 80); /* Slightly darker text color for improved readability */
+  text-align: center;
+  font-size: 0.875rem;
+  margin: 0; /* Remove default margin */
+  padding: 0.5rem; /* Padding around the text */
+  border-top: 0.1px solid rgb(200, 200, 200);
+  border-bottom: 0.1px snow; 
+}
